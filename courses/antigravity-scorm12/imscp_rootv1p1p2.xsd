@@ -1,0 +1,27 @@
+<xsd:schema targetNamespace="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+            elementFormDefault="unqualified"
+            version="IMS CP 1.1.2">
+  <xsd:element name="manifest" type="manifestType"/>
+  <xsd:complexType name="manifestType">
+    <xsd:sequence>
+      <xsd:element name="metadata" minOccurs="0" type="xsd:anyType"/>
+      <xsd:element name="organizations" type="organizationsType"/>
+      <xsd:element name="resources" type="resourcesType"/>
+    </xsd:sequence>
+    <xsd:attribute name="identifier" type="xsd:ID" use="required"/>
+    <xsd:attribute name="version" type="xsd:string"/>
+  </xsd:complexType>
+  <xsd:complexType name="organizationsType">
+    <xsd:sequence>
+      <xsd:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence>
+    <xsd:attribute name="default" type="xsd:string"/>
+  </xsd:complexType>
+  <xsd:complexType name="resourcesType">
+    <xsd:sequence>
+      <xsd:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

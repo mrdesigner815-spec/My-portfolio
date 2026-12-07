@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="MANIFEST-AGY-TG2-001" version="1.2"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                              http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG-AGY-001">
+    <organization identifier="ORG-AGY-001">
+      <title>دورة Google Antigravity | هندسة المهارات والاختبارات التفاعلية - مدارس أجيال المواهب</title>
+      <item identifier="ITEM-AGY-001" identifierref="RES-AGY-001">
+        <title>دورة Google Antigravity التفاعلية (6 مشاهد وتطبيق عملي)</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-AGY-001" type="webcontent" adlcp:scormtype="sco" href="res/index.html">
+      <file href="res/assets/animations/celebration_outro.gif" />
+      <file href="res/assets/animations/feedback_correct.gif" />
+      <file href="res/assets/animations/feedback_mascot.gif" />
+      <file href="res/assets/animations/feedback_retry.gif" />
+      <file href="res/assets/animations/feedback_star.gif" />
+      <file href="res/assets/audio/assessment30_intro.mp3" />
+      <file href="res/assets/audio/assessment_retry_prompt.mp3" />
+      <file href="res/assets/audio/congrats_outro.mp3" />
+      <file href="res/assets/audio/feedback_correct_spoken.mp3" />
+      <file href="res/assets/audio/feedback_final_reveal.mp3" />
+      <file href="res/assets/audio/feedback_retry_spoken.mp3" />
+      <file href="res/assets/audio/final_quiz_intro.mp3" />
+      <file href="res/assets/audio/instruction_scene1.mp3" />
+      <file href="res/assets/audio/instruction_scene2.mp3" />
+      <file href="res/assets/audio/instruction_scene3.mp3" />
+      <file href="res/assets/audio/instruction_scene4.mp3" />
+      <file href="res/assets/audio/instruction_scene5.mp3" />
+      <file href="res/assets/audio/instruction_scene6.mp3" />
+      <file href="res/assets/audio/report_read_prompt.mp3" />
+      <file href="res/assets/audio/sfx_correct_ding.mp3" />
+      <file href="res/assets/audio/sfx_incorrect_buzz.mp3" />
+      <file href="res/assets/audio/warmup_intro.mp3" />
+      <file href="res/assets/audio/welcome_intro.mp3" />
+      <file href="res/assets/branding/apple-touch-icon.png" />
+      <file href="res/assets/branding/favicon.ico" />
+      <file href="res/assets/branding/logo.png" />
+      <file href="res/assets/fonts/OpenSans-Bold.woff" />
+      <file href="res/assets/fonts/OpenSans-Italic.woff" />
+      <file href="res/assets/fonts/OpenSans-Regular.woff" />
+      <file href="res/assets/fonts/SegoeUI-Bold.woff" />
+      <file href="res/assets/fonts/SegoeUI-Regular.woff" />
+      <file href="res/assets/images/course_hero.jpg" />
+      <file href="res/assets/images/q1_visual.jpg" />
+      <file href="res/assets/images/q2_visual.jpg" />
+      <file href="res/assets/images/q3_visual.jpg" />
+      <file href="res/assets/images/q4_visual.jpg" />
+      <file href="res/assets/images/q5_visual.jpg" />
+      <file href="res/assets/images/q6_visual.jpg" />
+      <file href="res/assets/images/scene1_poster.jpg" />
+      <file href="res/assets/images/scene2_poster.jpg" />
+      <file href="res/assets/images/scene3_poster.jpg" />
+      <file href="res/assets/images/scene4_poster.jpg" />
+      <file href="res/assets/images/scene5_poster.jpg" />
+      <file href="res/assets/images/scene6_poster.jpg" />
+      <file href="res/assets/images/schema_warmup.jpg" />
+      <file href="res/assets/videos/scene1.mp4" />
+      <file href="res/assets/videos/scene2.mp4" />
+      <file href="res/assets/videos/scene3.mp4" />
+      <file href="res/assets/videos/scene4.mp4" />
+      <file href="res/assets/videos/scene5.mp4" />
+      <file href="res/assets/videos/scene6.mp4" />
+      <file href="res/audio_service.js" />
+      <file href="res/course_data.js" />
+      <file href="res/index.html" />
+      <file href="res/player.js" />
+      <file href="res/scorm_api.js" />
+      <file href="res/theme.css" />
+    </resource>
+  </resources>
+</manifest>
