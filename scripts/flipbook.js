@@ -38,6 +38,9 @@
   function getContextLinksForPages(positions) {
     const links = [];
     const pages = positions.map((p) => BOOK.keyAt(p));
+    if (pages.some((k) => String(k).startsWith("51h"))) {
+      links.push({ type: "url", label: "📘 Download Handwriting Program PDF ↗", url: "assets/media/Adventure-Handwriting-Program.pdf" });
+    }
     if (pages.includes("43c")) {
       links.push({ type: "url", label: "▶ Teacher's Day Honoring Video ↗", url: BOOK.videos["43c"].src });
     }
