@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دورة Google Antigravity | هندسة المهارات والاختبارات التفاعلية</title>
+  <link rel="icon" type="image/x-icon" href="assets/branding/favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+
+  <!-- Master Player Container -->
+  <div class="player-container">
+
+    <!-- Top Master Header -->
+    <header class="player-header">
+      <div class="header-brand">
+        <!-- New Project Logo Inside White Frame -->
+        <div class="school-logo-frame">
+          <img src="assets/branding/logo.png" alt="شعار مدارس أجيال المواهب" class="school-logo" />
+        </div>
+        <div class="brand-details">
+          <span class="brand-title">مدارس أجيال المواهب الأهلية</span>
+          <span class="brand-subtitle">دورة Google Antigravity | هندسة المهارات التفاعلية</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <!-- Interactive Lesson Map Trigger -->
+        <button class="btn-lesson-map" id="btnLessonMap" title="فتح خريطة مسار الدرس">
+          <span>🗺️</span>
+          <span>خريطة الدرس</span>
+        </button>
+      </div>
+
+      <div class="header-metrics">
+        <div class="metric-pill" id="starCounter">⭐ 0 / 100</div>
+        <div class="slide-counter" id="slideCounter">الشريحة 1 من 12</div>
+        <!-- Audio Speaker Play / Stop Toggle -->
+        <button class="btn-speaker-toggle" id="btnSpeakerToggle" title="تشغيل أو إيقاف التوجيهات الصوتية">
+          <span>🔈</span>
+          <span>تشغيل الصوت</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="player-viewport">
+      <section class="slide-canvas" id="slideCanvas">
+        <!-- Dynamic Slide Content Injected by player.js -->
+      </section>
+    </main>
+
+    <!-- Bottom Control Bar -->
+    <footer class="player-footer">
+      <div class="footer-nav-group">
+        <button class="btn-nav btn-prev" id="btnPrev" disabled>
+          <span>السابق</span>
+          <span>➜</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Timeline Progress -->
+      <div class="footer-timeline">
+        <div class="timeline-info">
+          <span id="timelineCurrentStep">الشريحة 1</span>
+          <span id="timelinePercent">8%</span>
+        </div>
+        <div class="timeline-track">
+          <div class="timeline-fill" id="timelineFill" style="width: 8%;"></div>
+        </div>
+      </div>
+
+      <div class="footer-nav-group">
+        <button class="btn-nav btn-next" id="btnNext">
+          <span>⮜</span>
+          <span>التالي</span>
+        </button>
+        <button class="btn-fullscreen" id="btnFullscreen" title="ملء الشاشة">⛶</button>
+      </div>
+    </footer>
+
+    <!-- Immediate Feedback Drawer / Modal -->
+    <div class="feedback-overlay" id="feedbackOverlay">
+      <div class="feedback-card" id="feedbackCard">
+        <div class="feedback-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="feedbackIcon" style="font-size:20px; cursor:pointer;" title="إغلاق النافذة">✔</span>
+            <span id="feedbackTitle">إجابة صحيحة ومتميزة!</span>
+          </div>
+          <button class="btn-feedback-close" id="btnFeedbackClose" title="إغلاق ومعاينة الإجابة الصحيحة">✕</button>
+        </div>
+        <div class="feedback-content">
+          <div class="feedback-gif-box">
+            <img src="assets/animations/feedback_correct.gif" id="feedbackGif" alt="متحرك التغذية الراجعة" />
+          </div>
+          <div class="feedback-text-wrap">
+            <div class="feedback-headline" id="feedbackHeadline">أحسنت صنعاً!</div>
+            <div class="feedback-desc" id="feedbackDesc">شرح توضيحي...</div>
+            <div class="feedback-actions" id="feedbackActions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Lesson Map Modal -->
+    <div class="modal-overlay" id="lessonMapModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>
+            <span>🗺️</span>
+            <span>خريطة محطات الدرس التفاعلي (12 شريحة - 6 مشاهد وتدريب شامل)</span>
+          </h3>
+          <button class="btn-modal-close" id="btnModalClose">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="map-grid" id="mapStagesGrid">
+            <!-- Populated dynamically by player.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="scorm_api.js"></script>
+  <script src="audio_service.js"></script>
+  <script src="course_data.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
