@@ -28,6 +28,8 @@
     return String(n).padStart(2, "0");
   }
 
+  const BOOK = window.PORTFOLIO_BOOK;
+
   function getThumbDims(pno) {
     if (pno === 4) return { w: 640, h: 480 };
     if (pno === 47 || pno === 48 || pno === 49) return { w: 640, h: 494 };
@@ -564,13 +566,13 @@
           </div>
           <div class="plates-grid">
             ${sec.pages
-              .map((pno) => {
-                const dims = getThumbDims(pno);
-                const pp = pad2(pno);
+              .map((key) => {
+                const dims = getThumbDims(key);
+                const pno = BOOK.posOf(key);
                 return `
                 <article class="plate-card">
                   <button type="button" class="plate-thumb-btn" data-open-page="${pno}" aria-label="Inspect book page ${pno} in full-screen lightbox">
-                    <img src="book_pages/book_page_${pp}_thumb.webp" alt="Enhanced portfolio book page ${pno} — ${escapeHtml(sec.titleEn)}" width="${dims.w}" height="${dims.h}" loading="lazy" decoding="async">
+                    <img src="${BOOK.file(key, "thumb")}" alt="Enhanced portfolio book page ${pno} — ${escapeHtml(sec.titleEn)}" width="${dims.w}" height="${dims.h}" loading="lazy" decoding="async">
                   </button>
                   <div class="plate-caption">
                     <span>Book Page ${pno}</span>
@@ -719,22 +721,22 @@
   }
 
   function updateLightboxPage(pno) {
-    currentLightboxPage = Math.max(1, Math.min(74, pno));
-    const pp = pad2(currentLightboxPage);
-    const sec = DATA.sections.find((s) => s.pages.includes(currentLightboxPage));
+    currentLightboxPage = Math.max(1, Math.min(BOOK.total, pno));
+    const key = BOOK.keyAt(currentLightboxPage);
+    const sec = DATA.sections.find((s) => s.pages.some((k) => String(k) === String(key)));
     const img = document.getElementById("lightboxImg");
-    img.src = `book_pages/book_page_${pp}_hd.webp`;
+    img.src = BOOK.file(key, "hd");
     img.alt = `Portfolio Book Page ${currentLightboxPage} — ${sec ? sec.titleEn : ""}`;
     img.classList.toggle("fit-mode", lightboxFitMode);
     img.style.width = lightboxFitMode ? "auto" : `${currentZoomPct}%`;
 
     const modeLabel = lightboxFitMode ? "Fit Screen" : `${currentZoomPct}%`;
-    document.getElementById("lightboxTitle").textContent = `Book Page ${currentLightboxPage} of 74`;
+    document.getElementById("lightboxTitle").textContent = `Book Page ${currentLightboxPage} of ${BOOK.total}`;
     document.getElementById("lightboxMeta").textContent = sec ? `Criterion ${sec.num}: ${sec.titleEn} (${modeLabel})` : `(${modeLabel})`;
-    document.getElementById("lbDownload300Btn").href = `book_pages/book_page_${pp}_hd.webp`;
+    document.getElementById("lbDownload300Btn").href = BOOK.file(key, "hd");
 
     document.getElementById("lbPrevBtn").disabled = currentLightboxPage <= 1;
-    document.getElementById("lbNextBtn").disabled = currentLightboxPage >= 74;
+    document.getElementById("lbNextBtn").disabled = currentLightboxPage >= BOOK.total;
     document.getElementById("lbZoomOutBtn").disabled = !lightboxFitMode && currentZoomPct <= 50;
     document.getElementById("lbZoomInBtn").disabled = !lightboxFitMode && currentZoomPct >= 250;
   }

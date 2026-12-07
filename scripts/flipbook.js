@@ -4,8 +4,9 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  const TOTAL_BOOK_PAGES = 74;
-  let currentSinglePage = 1; // 1..74
+  const BOOK = window.PORTFOLIO_BOOK;
+  const TOTAL_BOOK_PAGES = BOOK.total;
+  let currentSinglePage = 1; // flipbook position 1..TOTAL_BOOK_PAGES
   let isSpreadMode = window.innerWidth >= 960;
 
   function pad2(n) {
@@ -30,11 +31,16 @@
   }
 
   function findCriterionForPage(pno) {
-    return DATA.sections.find((s) => s.pages.includes(pno)) || DATA.sections[0];
+    const key = BOOK.keyAt(pno);
+    return DATA.sections.find((s) => s.pages.some((k) => String(k) === String(key))) || DATA.sections[0];
   }
 
-  function getContextLinksForPages(pages) {
+  function getContextLinksForPages(positions) {
     const links = [];
+    const pages = positions.map((p) => BOOK.keyAt(p));
+    if (pages.includes("43c")) {
+      links.push({ type: "url", label: "▶ Teacher's Day Honoring Video ↗", url: BOOK.videos["43c"].src });
+    }
     if (pages.includes(72) || pages.includes(73)) {
       links.push({ type: "scorm", label: "▶ تشغيل الدورة التفاعلية الآن (Play SCORM 1.2 Course)" });
       links.push({ type: "url", label: "Open SCORM Course in New Tab ↗", url: "courses/antigravity-scorm12/res/index.html" });
@@ -87,11 +93,20 @@
     }
 
     const leafHtml = pages.map((pno, idx) => {
-      const pp = pad2(pno);
+      const key = BOOK.keyAt(pno);
       const sec = findCriterionForPage(pno);
-      const imgTag = `
+      const vid = BOOK.videos[key];
+      const imgTag = vid
+        ? `
+        <div class="book-leaf book-leaf-video" role="group" aria-label="Book Page ${pno} — Teacher's Day honoring video">
+          <img src="${BOOK.file(key, "hd")}" alt="Portfolio Book Page ${pno} — ${escapeHtml(sec.titleEn)}">
+          <video class="leaf-video" src="${vid.src}" poster="${vid.poster}" controls playsinline preload="metadata"
+            style="left:${vid.rect.x * 100}%;top:${vid.rect.y * 100}%;width:${vid.rect.w * 100}%;height:${vid.rect.h * 100}%"></video>
+          <span class="leaf-page-badge">p. ${pno} / ${TOTAL_BOOK_PAGES}</span>
+        </div>`
+        : `
         <button type="button" class="book-leaf" data-open-page="${pno}" aria-label="Zoom Book Page ${pno} — ${escapeHtml(sec.titleEn)}">
-          <img src="book_pages/book_page_${pp}_hd.webp" alt="Portfolio Book Page ${pno} — ${escapeHtml(sec.titleEn)}">
+          <img src="${BOOK.file(key, "hd")}" alt="Portfolio Book Page ${pno} — ${escapeHtml(sec.titleEn)}">
           <span class="leaf-page-badge">p. ${pno} / ${TOTAL_BOOK_PAGES}</span>
         </button>`;
       if (!isSingle && idx === 0) {
@@ -99,6 +114,7 @@
       }
       return imgTag;
     });
+    spreadEl.querySelectorAll("video").forEach((v) => v.pause());
     spreadEl.innerHTML = leafHtml.join("");
 
     // Update page readout, slider & arrow button states
@@ -161,9 +177,9 @@
     tocDrawer.innerHTML = DATA.sections
       .map(
         (s) => `
-      <button type="button" class="fb-toc-item" data-jump-page="${s.pages[0]}">
+      <button type="button" class="fb-toc-item" data-jump-page="${BOOK.posOf(s.pages[0])}">
         <span><strong style="color:var(--gold-text);">${s.num}</strong> ${escapeHtml(s.titleEn)}<br><span lang="ar" dir="rtl" style="font-size:0.74rem;color:var(--ink-subtle);">${escapeHtml(s.titleAr)}</span></span>
-        <span style="font-size:0.74rem;color:var(--navy-700);white-space:nowrap;">p.${s.pages[0]}</span>
+        <span style="font-size:0.74rem;color:var(--navy-700);white-space:nowrap;">p.${BOOK.posOf(s.pages[0])}</span>
       </button>`
       )
       .join("");
@@ -171,10 +187,9 @@
     const thumbsDrawer = document.getElementById("fbThumbsDrawer");
     const thumbs = [];
     for (let p = 1; p <= TOTAL_BOOK_PAGES; p++) {
-      const pp = pad2(p);
       thumbs.push(`
         <button type="button" class="fb-thumb-btn" data-jump-page="${p}" aria-label="Jump to Book Page ${p}">
-          <img src="book_pages/book_page_${pp}_thumb.webp" alt="Page ${p}" width="120" height="170" loading="lazy" decoding="async">
+          <img src="${BOOK.file(BOOK.keyAt(p), "thumb")}" alt="Page ${p}" width="120" height="170" loading="lazy" decoding="async">
           <span>p.${p}</span>
         </button>`);
     }
@@ -227,7 +242,7 @@
 
     document.getElementById("fbPrevBtn").addEventListener("click", prevSpread);
     document.getElementById("fbNextBtn").addEventListener("click", nextSpread);
-    document.getElementById("fbJumpScormBtn").addEventListener("click", () => goToBookPage(72, "next"));
+    document.getElementById("fbJumpScormBtn").addEventListener("click", () => goToBookPage(BOOK.posOf(72), "next"));
     document.getElementById("fbSlider").addEventListener("input", (e) => goToBookPage(Number(e.target.value), null));
 
     document.getElementById("fbToggleTocBtn").addEventListener("click", (e) => {

@@ -514,15 +514,23 @@ window.PORTFOLIO_DATA = {
     {
       num: "12",
       id: "sec-12-appreciation-parents-obs",
-      titleAr: "شهادات الشكر وتقييم أولياء الأمور واستمارات الزيارات",
-      titleEn: "Appreciation Certificates, Parents' Evaluation & Classroom Observations",
-      pages: [43, 44, 45, 46, 47, 48, 49],
-      pageRangeLabel: "Pages 43–49",
+      titleAr: "شهادات الشكر وتكريم يوم المعلم وتقييم أولياء الأمور وثناؤهم واستمارات الزيارات",
+      titleEn: "Appreciation Certificates, Teacher's Day Honoring, Parents' Evaluation & Praise, Classroom Observations",
+      pages: [43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", 45, 46, 47, 48, 49],
+      pageRangeLabel: "Pages 43–65 (incl. Teacher's Day, Platform Evaluation & Parents' Praise)",
       roles: ["teacher", "coordinator", "supervisor", "academic_coord", "trainer"],
       frameworks: ["UK Teachers' Standards", "Peer Observation & Stakeholder Feedback"],
       summaryEn: "Brings together appreciation recognition (Page 43), QR-verified Parent Evaluation records (Page 44 — https://me-qr.com/Zogl3O4B), Academic Supervision Visit #1 (9/10/2024, Grade 5D), Peer Applied Lesson Observation by Mr. Mohammed Hassan Al-Talini (20/20 positive indicators: 15 Strongly Agree, 5 Agree), and a 29-item Classroom Observation Checklist (11 Dec 2023, Class 5/C).",
       summaryAr: "توثيق شهادات الشكر والتقدير، ورمز QR الموثق لتقييم أولياء الأمور، واستمارة الزيارة الإشرافية الأولى (9/10/2024)، واستمارة زيارة الدروس التطبيقية بمؤشرات إيجابية كاملة (100% موافقة وتأييد قوي عبر 20 مؤشراً)، وقائمة الملاحظة الصفية ذات الـ 29 مؤشراً (11 ديسمبر 2023).",
       cards: [
+        {
+          title: "Teacher's Day Honoring, Platform Evaluation 9.67/10 & 19 Parents' Praise Messages",
+          challenge: "Document authentic recognition from school leadership and families beyond formal evaluation forms.",
+          action: "Added Teacher's Day honoring photos and a playable ceremony video, the school platform's parents' evaluation results (12 evaluators), and an introductory page followed by 19 original WhatsApp praise messages from parents.",
+          outcome: "Overall parents' rating of 9.67/10 (teacher score 9.56) and 19 unedited appreciation messages praising follow-up, motivation and students' love of English.",
+          impact: "Strong, verifiable family trust and community recognition.",
+          evidence: "Teacher's Day pages (after Certificates), Platform Evaluation pages (after Parents' Evaluation QR), Parents' Praise intro + 10 message pages"
+        },
         {
           title: "100% Positive Peer Observation & Multi-Stakeholder Validation (Pages 44–49)",
           challenge: "Triangulate teaching effectiveness across three independent perspectives: parents, peers, and academic supervisors.",
@@ -532,6 +540,7 @@ window.PORTFOLIO_DATA = {
           evidence: "Page 44 QR (me-qr.com/Zogl3O4B), Page 45 Visit #1, Page 46 Peer Form, Pages 47–49 Checklist"
         }
       ],
+      privacyNotes: "Parents' Praise: parent names, profile photos and personal data in all WhatsApp screenshots are blurred; message text is shown unedited.",
       chartType: "peerObservation"
     },
     {
@@ -690,7 +699,7 @@ window.PORTFOLIO_DATA = {
       titleAr: "دورة Google Antigravity التفاعلية (SCORM 1.2)",
       titleEn: "Google Antigravity Interactive SCORM 1.2 Course",
       pages: [72, 73],
-      pageRangeLabel: "Book Pages 72–73 (Attached Package)",
+      pageRangeLabel: "Book Pages 88–89 (Attached Package)",
       roles: ["curriculum", "instructional", "edtech", "ai_designer", "ai_integration", "trainer"],
       frameworks: ["ADL SCORM 1.2", "ISTE Designer & Facilitator", "UNESCO ICT-CFT", "Constructivist Micro-Learning"],
       summaryEn: "Newly attached interactive ADL SCORM 1.2 course ('Google Antigravity — AI Skills Engineering & Interactive Assessment Design', ID: AGY-TG2-001-PRO). Features a dedicated bilingual introductory page (Book Page 72) paired side-by-side with the live course access plate (Book Page 73: course title, concise specs, authentic player screenshot, and verified QR Code launching the full 12-slide interactive module).",
@@ -708,3 +717,19 @@ window.PORTFOLIO_DATA = {
     }
   ]
 };
+
+// BOOK ORDER — maps flipbook positions (1..N) to page image keys (book_pages/book_page_<key>_hd.webp)
+(function () {
+  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+  const keyStr = (k) => (typeof k === "number" ? String(k).padStart(2, "0") : String(k));
+  window.PORTFOLIO_BOOK = {
+    order,
+    total: order.length,
+    keyAt: (pos) => order[Math.max(1, Math.min(order.length, pos)) - 1],
+    posOf: (key) => order.findIndex((k) => String(k) === String(key)) + 1,
+    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp`,
+    videos: {
+      "43c": { src: "assets/media/teachers-day-honoring.mp4", poster: "assets/media/teachers-day-honoring-poster.jpg", rect: {"x": 0.30625, "y": 0.26525198938992045, "w": 0.3875, "h": 0.484526967285588} }
+    }
+  };
+})();

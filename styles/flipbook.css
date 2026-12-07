@@ -389,3 +389,30 @@
     max-width: calc(100vw - 122px);
   }
 }
+
+/* Video page leaf (Teacher's Day honoring video) — video overlays the page's phone frame */
+.book-leaf-video {
+  cursor: default;
+}
+.book-leaf-video img {
+  height: auto;
+  width: min(44vw, calc(min(68vh, 650px) * 0.7073));
+  aspect-ratio: 1600 / 2262;
+}
+.book-spread.single-cover .book-leaf-video img {
+  width: min(82vw, calc(min(68vh, 650px) * 0.7073));
+}
+.book-leaf-video .leaf-video {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 1.6%;
+  background: #000;
+  z-index: 2;
+}
+@media (max-width: 959px) {
+  .book-leaf-video img,
+  .book-spread.single-cover .book-leaf-video img {
+    width: min(calc(100vw - 122px), calc(64vh * 0.7073));
+    max-height: none;
+  }
+}
