@@ -30,9 +30,20 @@
         <button type="button" class="btn btn-primary" id="viewFlipbookBtn" aria-pressed="true">
           📖 Flipbook Design
         </button>
-        <button type="button" class="btn btn-outline" id="viewDetailsBtn" aria-pressed="false">
-          📊 Executive Details
-        </button>
+        <div class="nav-menu" id="detailsMenu">
+          <button type="button" class="btn btn-outline nav-menu-btn" id="viewDetailsBtn" aria-pressed="false" aria-haspopup="true" aria-expanded="false" aria-controls="detailsMenuPanel">
+            📊 Executive Details <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-menu-panel" id="detailsMenuPanel" role="menu" hidden>
+            <div class="nav-menu-search">
+              <label for="navMenuFilter" class="sr-only">ابحث في الأقسام</label>
+              <input type="search" id="navMenuFilter" placeholder="🔎 ابحث عن قسم… / Search a section…" autocomplete="off">
+            </div>
+            <div class="nav-menu-quick" id="navMenuQuick"></div>
+            <div class="nav-menu-head" lang="ar" dir="rtl">اختر القسم المطلوب</div>
+            <ul class="nav-menu-list" id="navMenuList"></ul>
+          </div>
+        </div>
         <button type="button" class="btn btn-gold" id="openHrQuickBtn">
           HR 60s Quick Review
         </button>
@@ -87,6 +98,9 @@
         </div>
       </div>
 
+      <div class="fb-progress" aria-hidden="true"><div class="fb-progress-fill" id="fbProgressFill"></div></div>
+      <nav class="fb-section-strip" id="fbSectionStrip" aria-label="Portfolio sections quick navigation"></nav>
+
       <div id="fbTocDrawer" class="fb-toc-drawer" hidden></div>
       <div id="fbThumbsDrawer" class="fb-thumbs-drawer" hidden></div>
 
@@ -99,6 +113,10 @@
       </div>
 
       <div class="fb-context-bar">
+        <div class="fb-sec-nav">
+          <button type="button" class="btn btn-fb-glass fb-sec-btn" id="fbPrevSecBtn" title="Previous section (Page Up)">⏮ القسم السابق</button>
+          <button type="button" class="btn btn-fb-glass fb-sec-btn" id="fbNextSecBtn" title="Next section (Page Down)">القسم التالي ⏭</button>
+        </div>
         <div class="fb-context-info" id="fbContextInfo"></div>
         <div class="fb-context-links" id="fbContextLinks"></div>
       </div>
@@ -109,7 +127,7 @@
           <input type="range" id="fbSlider" class="fb-slider" min="1" max="104" value="1">
           <span class="fb-page-readout" id="fbPageReadout">Page 1 / 104</span>
         </div>
-        <span style="font-size:0.78rem;color:#CBD5E1;">Tip: Click any page to zoom 300 PPI • Swipe or use ← / → arrows</span>
+        <span class="fb-tip">Tip: Click any page to zoom • Swipe or use ← / → keys • Page Up / Page Down = section • Home / End</span>
       </div>
     </div>
   </section>
@@ -285,5 +303,6 @@
   <script src="scripts/portfolio-data.js"></script>
   <script src="scripts/portfolio-app.js"></script>
   <script src="scripts/flipbook.js"></script>
+  <script src="scripts/nav-menu.js"></script>
 </body>
 </html>

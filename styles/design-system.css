@@ -1218,7 +1218,7 @@ table.exec-table tr:nth-child(even) td {
 }
 
 @media (max-width: 820px) {
-  .exec-header { position: static; }
+  .exec-header { position: relative; z-index: 100; }
   .criterion-section { scroll-margin-top: 16px; }
 }
 

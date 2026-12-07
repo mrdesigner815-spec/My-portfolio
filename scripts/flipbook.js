@@ -125,13 +125,17 @@
     document.getElementById("fbPageReadout").textContent = readout;
     document.getElementById("fbSlider").value = String(pages[0]);
 
+    const fill = document.getElementById("fbProgressFill");
+    if (fill) fill.style.width = ((pages[pages.length - 1] / TOTAL_BOOK_PAGES) * 100).toFixed(2) + "%";
+    updateSectionStrip(findCriterionForPage(pages[0]));
+
     document.getElementById("fbPrevBtn").disabled = pages[0] <= 1;
     document.getElementById("fbNextBtn").disabled = pages[pages.length - 1] >= TOTAL_BOOK_PAGES;
 
     // Context bar
     const primarySec = findCriterionForPage(pages[0]);
     const ctxInfo = document.getElementById("fbContextInfo");
-    ctxInfo.innerHTML = `<strong>Criterion ${primarySec.num}:</strong> ${escapeHtml(primarySec.titleEn)} <span lang="ar" dir="rtl" style="color:#FDE68A;">(${escapeHtml(primarySec.titleAr)})</span>`;
+    ctxInfo.innerHTML = `<strong>Criterion ${primarySec.num}:</strong> ${escapeHtml(primarySec.titleEn)} <span lang="ar" dir="rtl" class="fb-ctx-ar">(${escapeHtml(primarySec.titleAr)})</span>`;
 
     const ctxLinksEl = document.getElementById("fbContextLinks");
     const links = getContextLinksForPages(pages);
@@ -152,6 +156,56 @@
     document.querySelectorAll(".fb-thumb-btn").forEach((tb) => {
       tb.classList.toggle("active", pages.includes(Number(tb.dataset.jumpPage)));
     });
+  }
+
+  function sectionStartPos(sec) {
+    return BOOK.posOf(sec.pages[0]);
+  }
+
+  function buildSectionStrip() {
+    const strip = document.getElementById("fbSectionStrip");
+    if (!strip) return;
+    strip.innerHTML = DATA.sections
+      .map((s, i) => `<button type="button" class="fb-sec-chip" data-sec-index="${i}" data-jump-page="${sectionStartPos(s)}" title="${escapeHtml(s.titleEn)} — p.${sectionStartPos(s)}">
+        <span class="chip-num">${escapeHtml(String(s.num))}</span><span class="chip-ar" lang="ar" dir="rtl">${escapeHtml(s.titleAr)}</span></button>`)
+      .join("");
+  }
+
+  let lastStripSec = null;
+  function updateSectionStrip(sec) {
+    const strip = document.getElementById("fbSectionStrip");
+    if (!strip) return;
+    const idx = DATA.sections.indexOf(sec);
+    strip.querySelectorAll(".fb-sec-chip").forEach((c) => {
+      const on = Number(c.dataset.secIndex) === idx;
+      c.classList.toggle("active", on);
+      c.classList.toggle("done", Number(c.dataset.secIndex) < idx);
+      if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+    });
+    if (lastStripSec !== idx) {
+      const active = strip.querySelector(".fb-sec-chip.active");
+      if (active) {
+        const left = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+        strip.scrollTo({ left, behavior: "smooth" });
+      }
+      lastStripSec = idx;
+    }
+    const prevB = document.getElementById("fbPrevSecBtn");
+    const nextB = document.getElementById("fbNextSecBtn");
+    if (prevB) prevB.disabled = idx <= 0 && currentSinglePage <= 1;
+    if (nextB) nextB.disabled = idx >= DATA.sections.length - 1;
+  }
+
+  function jumpSection(delta) {
+    const cur = findCriterionForPage(getSpreadPages(currentSinglePage)[0]);
+    let idx = DATA.sections.indexOf(cur);
+    const start = sectionStartPos(cur);
+    if (delta < 0 && getSpreadPages(currentSinglePage)[0] > start) {
+      goToBookPage(start, "prev");
+      return;
+    }
+    idx = Math.max(0, Math.min(DATA.sections.length - 1, idx + delta));
+    goToBookPage(sectionStartPos(DATA.sections[idx]), delta > 0 ? "next" : "prev");
   }
 
   function goToBookPage(pno, direction) {
@@ -241,7 +295,10 @@
 
   function init() {
     buildDrawers();
+    buildSectionStrip();
     renderSpread();
+    document.getElementById("fbPrevSecBtn").addEventListener("click", () => jumpSection(-1));
+    document.getElementById("fbNextSecBtn").addEventListener("click", () => jumpSection(1));
 
     document.getElementById("fbPrevBtn").addEventListener("click", prevSpread);
     document.getElementById("fbNextBtn").addEventListener("click", nextSpread);
@@ -265,7 +322,6 @@
     });
 
     document.getElementById("viewFlipbookBtn").addEventListener("click", () => setViewMode("flipbook"));
-    document.getElementById("viewDetailsBtn").addEventListener("click", () => setViewMode("details"));
 
     document.addEventListener("click", (ev) => {
       const jBtn = ev.target.closest("[data-jump-page]");
@@ -283,6 +339,20 @@
       const scModal = document.getElementById("scormModal");
       if (ev.key === "Escape" && scModal && !scModal.hidden) {
         closeScormModal();
+        return;
+      }
+      // Keyboard page navigation while the flipbook is visible and no dialog/input is active
+      const fbView = document.getElementById("flipbookView");
+      if (!fbView || fbView.hidden) return;
+      if (document.querySelector(".modal-backdrop:not([hidden])")) return;
+      const t = ev.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      const map = { ArrowRight: () => nextSpread(), ArrowLeft: () => prevSpread(), PageDown: () => jumpSection(1), PageUp: () => jumpSection(-1),
+        Home: () => goToBookPage(1, "prev"), End: () => goToBookPage(TOTAL_BOOK_PAGES, "next") };
+      if (map[ev.key]) {
+        ev.preventDefault();
+        map[ev.key]();
       }
     });
 
@@ -307,7 +377,7 @@
     });
 
     // Expose hook for Executive View "Flipbook" switch
-    window.PORTFOLIO_FLIPBOOK = { goToBookPage, setViewMode, openScormModal };
+    window.PORTFOLIO_FLIPBOOK = { goToBookPage, setViewMode, openScormModal, jumpSection };
   }
 
   init();

@@ -615,18 +615,18 @@ window.PORTFOLIO_DATA = {
       id: "sec-15-schedule",
       titleAr: "جدول حصص المعلم",
       titleEn: "Teacher's Weekly Teaching Schedule",
-      pages: [57, 58],
+      pages: [57, "58n"],
       pageRangeLabel: "Pages 57–58",
       roles: ["teacher", "coordinator", "academic_coord"],
       frameworks: ["Operational Workload & Time Governance"],
-      summaryEn: "Displays the official Grade 5 First-Term weekly timetable across 5 sections (5A, 5B, 5C, 5D, 5E) totaling 26 weekly instructional sessions from Sunday to Thursday (07:00–13:10).",
-      summaryAr: "الجدول الأسبوعي الرسمي للمعلم في المرحلة الابتدائية (الصف الخامس — 5 فصول: 5A إلى 5E) بإجمالي 26 حصة أسبوعية من الأحد إلى الخميس.",
+      summaryEn: "Displays the official First-Term 1448 H weekly timetable (Upper Primary, Ajyal Al-Mawaheb): 12 weekly English sessions across Grades 6A, 6B and 5A, Sunday to Thursday (07:00–13:40), with the original signed timetable photo and a clear digital copy.",
+      summaryAr: "جدول الحصص الرسمي للمعلم للفصل الدراسي الأول 1448هـ (المرحلة الابتدائية — الصفوف العليا): 12 حصة لغة إنجليزية أسبوعياً لفصول سادس/أ وسادس/ب وخامس/أ من الأحد إلى الخميس، مع صورة الجدول المعتمد ونسخة رقمية واضحة.",
       cards: [
         {
-          title: "26-Session Multi-Section Weekly Delivery (Pages 57–58)",
-          challenge: "Coordinate consistent pacing, assessment feedback, and digital practice across 5 parallel Grade 5 sections (26 sessions/week).",
-          action: "Structured Sunday–Thursday instructional distribution with standardized unit checkpoints across 5A–5E.",
-          outcome: "Full syllabus parity and timely grading across all 5 classes.",
+          title: "12-Session Upper-Primary Weekly Delivery (Pages 57–58)",
+          challenge: "Coordinate consistent pacing, assessment feedback, and digital practice across Grades 6A, 6B and 5A (12 sessions/week).",
+          action: "Structured Sunday–Thursday instructional distribution with standardized unit checkpoints across 6A, 6B and 5A.",
+          outcome: "Full syllabus parity and timely grading across all assigned classes.",
           impact: "Demonstrates high operational capacity and organizational discipline.",
           evidence: "Pages 57–58 Official Timetable"
         }
@@ -742,7 +742,7 @@ window.PORTFOLIO_DATA = {
 
 // BOOK ORDER — maps flipbook positions (1..N) to page image keys (book_pages/book_page_<key>_hd.webp)
 (function () {
-  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, 58, 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, "58n", 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
   const keyStr = (k) => (typeof k === "number" ? String(k).padStart(2, "0") : String(k));
   window.PORTFOLIO_BOOK = {
     order,
