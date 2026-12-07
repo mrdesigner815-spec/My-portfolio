@@ -516,7 +516,7 @@ window.PORTFOLIO_DATA = {
       id: "sec-12-appreciation-parents-obs",
       titleAr: "شهادات الشكر وتكريم يوم المعلم وتقييم أولياء الأمور وثناؤهم واستمارات الزيارات",
       titleEn: "Appreciation Certificates, Teacher's Day Honoring, Parents' Evaluation & Praise, Classroom Observations",
-      pages: [43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", 45, 46, 47, 48, 49],
+      pages: [43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p"],
       pageRangeLabel: "Pages 43–65 (incl. Teacher's Day, Platform Evaluation & Parents' Praise)",
       roles: ["teacher", "coordinator", "supervisor", "academic_coord", "trainer"],
       frameworks: ["UK Teachers' Standards", "Peer Observation & Stakeholder Feedback"],
@@ -635,10 +635,10 @@ window.PORTFOLIO_DATA = {
     {
       num: "16",
       id: "sec-16-syllabus",
-      titleAr: "خطة توزيع المنهج الوزاري والمتقدم",
+      titleAr: "خطة توزيع المنهج الوزاري والمتقدم (الخامس والسادس)",
       titleEn: "Ministerial & Advanced Syllabus Distribution Plan",
-      pages: [59, 60],
-      pageRangeLabel: "Pages 59–60",
+      pages: [59, 60, "60a", "60b"],
+      pageRangeLabel: "Pages 59–60 + Grade 6 Term 1 (1448 H) Plan",
       roles: ["teacher", "coordinator", "supervisor", "curriculum"],
       frameworks: ["Curriculum Pacing & Alignment"],
       summaryEn: "Provides the Primary Stage Grade 5 First-Term syllabus distribution plan verified through a dedicated digital QR record (https://me-qr.com/TZqEVBBi), balancing Ministerial and Advanced English tracks.",
@@ -721,7 +721,7 @@ window.PORTFOLIO_DATA = {
       titleAr: "دورة Google Antigravity التفاعلية (SCORM 1.2)",
       titleEn: "Google Antigravity Interactive SCORM 1.2 Course",
       pages: [72, 73],
-      pageRangeLabel: "Book Pages 100–101 (Attached Package)",
+      pageRangeLabel: "Book Pages 102–103 (Attached Package)",
       roles: ["curriculum", "instructional", "edtech", "ai_designer", "ai_integration", "trainer"],
       frameworks: ["ADL SCORM 1.2", "ISTE Designer & Facilitator", "UNESCO ICT-CFT", "Constructivist Micro-Learning"],
       summaryEn: "Newly attached interactive ADL SCORM 1.2 course ('Google Antigravity — AI Skills Engineering & Interactive Assessment Design', ID: AGY-TG2-001-PRO). Features a dedicated bilingual introductory page (Book Page 72) paired side-by-side with the live course access plate (Book Page 73: course title, concise specs, authentic player screenshot, and verified QR Code launching the full 12-slide interactive module).",
@@ -742,7 +742,7 @@ window.PORTFOLIO_DATA = {
 
 // BOOK ORDER — maps flipbook positions (1..N) to page image keys (book_pages/book_page_<key>_hd.webp)
 (function () {
-  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", 45, 46, 47, 48, 49, 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, 58, 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
   const keyStr = (k) => (typeof k === "number" ? String(k).padStart(2, "0") : String(k));
   window.PORTFOLIO_BOOK = {
     order,
