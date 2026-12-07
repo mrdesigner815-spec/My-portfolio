@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamada Mohamed Dife — International Teaching Portfolio (Flipbook) | ملف إنجاز المعلم</title>
+  <meta name="description" content="Interactive 3D Flipbook Teaching Portfolio of Hamada Mohamed Dife: 18 preserved criteria + Google Antigravity SCORM 1.2 Interactive Course, ETEC License, ASU TESOL, 8 live educational web apps, and Education Office Excellent (5/5) supervision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/ajyal-logo.png">
+  <link rel="stylesheet" href="styles/design-system.css">
+  <link rel="stylesheet" href="styles/flipbook.css">
+</head>
+<body>
+  <a href="#flipbookView" class="skip-link">Skip to main portfolio content</a>
+
+  <header class="exec-header" role="banner" id="siteHeader">
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    <div class="header-inner">
+      <a href="#flipbookView" class="brand-lockup">
+        <img src="assets/ajyal-logo.png" alt="Ajyal Al-Mawaheb Private Schools Logo" class="brand-logo" width="48" height="39" loading="eager">
+        <div class="brand-text-wrap">
+          <span class="brand-name">Hamada Mohamed Dife • International Teaching Portfolio</span>
+          <span class="brand-sub" lang="ar" dir="rtl">ملف إنجاز المعلم التفاعلي (74 صفحة + دورة Google Antigravity SCORM 1.2)</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="viewFlipbookBtn" aria-pressed="true">
+          📖 Flipbook Design
+        </button>
+        <button type="button" class="btn btn-outline" id="viewDetailsBtn" aria-pressed="false">
+          📊 Executive Details
+        </button>
+        <button type="button" class="btn btn-gold" id="openHrQuickBtn">
+          HR 60s Quick Review
+        </button>
+        <button type="button" class="btn btn-outline btn-privacy" id="privacyInfoBtn" aria-pressed="true" title="Student PII is masked to initials in public text">
+          Privacy Shield: ON
+        </button>
+        <a class="btn btn-outline" href="deliverables/Hamada_Dife_International_Teaching_Portfolio_Enhanced_A4_300PPI.pdf" target="_blank" rel="noopener">
+          Enhanced PDF <span class="sr-only">(opens in new tab)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="toolbar-band" id="toolbarBand" hidden>
+      <div class="toolbar-inner">
+        <div class="role-pills" role="group" aria-label="Highlight evidence by target recruitment role">
+          <button type="button" class="pill-btn" data-role-filter="all" aria-pressed="true">All 19 Criteria</button>
+          <button type="button" class="pill-btn" data-role-filter="teaching" aria-pressed="false">Teaching &amp; ESL</button>
+          <button type="button" class="pill-btn" data-role-filter="leadership" aria-pressed="false">Leadership &amp; Supervision</button>
+          <button type="button" class="pill-btn" data-role-filter="curriculum" aria-pressed="false">Curriculum &amp; Assessment</button>
+          <button type="button" class="pill-btn" data-role-filter="ai" aria-pressed="false">EdTech &amp; AI Innovation</button>
+        </div>
+        <div class="search-box-wrap">
+          <label for="portfolioSearch" class="sr-only">Search criteria, certificates, apps, and evidence</label>
+          <input type="search" id="portfolioSearch" class="search-input" placeholder="Search criteria, TESOL, SCORM..." autocomplete="off">
+          <div id="searchStatus" class="search-count" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DEFAULT: REALISTIC 3D INTERACTIVE FLIPBOOK VIEW -->
+  <section class="flipbook-section" id="flipbookView" aria-label="Interactive 3D Portfolio Flipbook">
+    <div class="flipbook-shell">
+      <div class="flipbook-topbar">
+        <div class="fb-title-group">
+          <h1>Interactive Portfolio Flipbook — Hamada Mohamed Dife</h1>
+          <p lang="ar" dir="rtl">نفس ترتيب المعايير الـ 18 المعتمد + دورة Google Antigravity SCORM 1.2 (الصفحات 72–73)</p>
+        </div>
+        <div class="fb-quick-actions">
+          <button type="button" class="btn btn-fb-glass" id="fbToggleTocBtn" aria-expanded="false" aria-controls="fbTocDrawer">
+            📚 Criteria Index (01–19)
+          </button>
+          <button type="button" class="btn btn-fb-gold" id="fbJumpScormBtn">
+            🚀 SCORM 1.2 Course (p. 72–73)
+          </button>
+          <button type="button" class="btn btn-fb-glass" id="fbToggleThumbsBtn" aria-expanded="false" aria-controls="fbThumbsDrawer">
+            🗂️ All 74 Pages
+          </button>
+          <button type="button" class="btn btn-fb-glass" id="openGalleryAllBtn">
+            🔍 Zoom Inspector
+          </button>
+        </div>
+      </div>
+
+      <div id="fbTocDrawer" class="fb-toc-drawer" hidden></div>
+      <div id="fbThumbsDrawer" class="fb-thumbs-drawer" hidden></div>
+
+      <div class="flipbook-stage">
+        <button type="button" class="fb-arrow-btn" id="fbPrevBtn" aria-label="← Previous book page">←</button>
+        <div class="book-folio" id="bookFolio">
+          <div class="book-spread single-cover" id="bookSpread"></div>
+        </div>
+        <button type="button" class="fb-arrow-btn" id="fbNextBtn" aria-label="Next book page →">→</button>
+      </div>
+
+      <div class="fb-context-bar">
+        <div class="fb-context-info" id="fbContextInfo"></div>
+        <div class="fb-context-links" id="fbContextLinks"></div>
+      </div>
+
+      <div class="fb-controls-bar">
+        <div class="fb-slider-wrap">
+          <label for="fbSlider" class="sr-only">Jump to portfolio book page</label>
+          <input type="range" id="fbSlider" class="fb-slider" min="1" max="74" value="1">
+          <span class="fb-page-readout" id="fbPageReadout">Page 1 / 74</span>
+        </div>
+        <span style="font-size:0.78rem;color:#CBD5E1;">Tip: Click any page to zoom 300 PPI • Swipe or use ← / → arrows</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE DETAILS & HR ANALYTICS VIEW -->
+  <div class="workspace-shell" id="top" hidden>
+    <nav class="criteria-rail" id="criteriaRail" aria-label="Preserved 19 Portfolio Criteria Navigation">
+      <div class="rail-header-row">
+        <h2 class="rail-heading">
+          <span>19 Criteria Index</span>
+          <span lang="ar" dir="rtl">ترتيب المعايير</span>
+        </h2>
+        <button type="button" class="btn btn-outline rail-mobile-toggle" id="railMobileToggle" aria-expanded="false" aria-controls="criteriaRailList">
+          Browse 19 Criteria
+        </button>
+      </div>
+      <ol class="rail-list" id="criteriaRailList"></ol>
+    </nav>
+
+    <main id="main-content" class="portfolio-main" tabindex="-1">
+      <section class="hero-card" aria-labelledby="hero-name">
+        <div>
+          <span class="hero-kicker">ETEC Licensed Educator • B.A. English (2017) • 10+ Years • Al Khobar, KSA</span>
+          <h2 id="hero-name" class="hero-title">Hamada Mohamed Dife</h2>
+          <p class="hero-title-ar" lang="ar" dir="rtl">الأستاذ حمادة محمد ضيف حسانين — ملف الإنجاز المهني الدولي</p>
+          <p class="hero-headline" id="heroHeadline"></p>
+          <div class="hero-meta-row">
+            <span><strong>Location:</strong> Al Khobar, Saudi Arabia</span>
+            <span><strong>Email:</strong> <a href="mailto:hamadadife09@gmail.com">hamadadife09@gmail.com</a></span>
+            <span><strong>Phone:</strong> <a href="tel:+966542914561">+966 54 291 4561</a></span>
+            <span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/hamadadife" target="_blank" rel="noopener">linkedin.com/in/hamadadife <span class="sr-only">(opens in new tab)</span></a></span>
+          </div>
+          <div class="hero-cta-row">
+            <button type="button" class="btn hero-btn-light" id="heroHrBtn">Open 60-Second HR Brief</button>
+            <a class="btn hero-btn-outline" href="deliverables/Hamada_Dife_HR_Executive_Summary.pdf" target="_blank" rel="noopener">HR Executive Summary PDF <span class="sr-only">(opens in new tab)</span></a>
+            <a class="btn hero-btn-outline" href="deliverables/Hamada_Dife_ATS_Professional_Profile.docx" download>ATS Profile (DOCX)</a>
+          </div>
+        </div>
+        <div class="hero-portrait-col">
+          <div class="hero-portrait-frame">
+            <img src="assets/teacher-portrait.jpg" alt="Portrait of Hamada Mohamed Dife, ESL Educator and Instructional Designer" width="370" height="514" loading="eager">
+          </div>
+          <div class="hero-school-badge">
+            <img src="assets/ajyal-logo.png" alt="" width="30" height="24" loading="eager">
+            <span>Ajyal Al-Mawaheb Schools</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-strip" aria-label="Verified Portfolio Evidence Indicators">
+        <article class="kpi-card">
+          <div class="kpi-value">10+ Years</div>
+          <div class="kpi-label">ESL, SAT &amp; IGCSE Instruction</div>
+          <div class="kpi-source">2015–Present • Pages 5–6</div>
+        </article>
+        <article class="kpi-card gold">
+          <div class="kpi-value">5 / 5 Excellent</div>
+          <div class="kpi-label">Education Office Supervisor Rating</div>
+          <div class="kpi-source">10 Weighted Criteria • Pages 52–56</div>
+        </article>
+        <article class="kpi-card crimson">
+          <div class="kpi-value">20 / 20 (100%)</div>
+          <div class="kpi-label">Peer Applied Lesson Approval</div>
+          <div class="kpi-source">15 Strongly Agree + 5 Agree • Page 46</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-value">8 Apps + SCORM</div>
+          <div class="kpi-label">Question Banks &amp; SCORM 1.2 Course</div>
+          <div class="kpi-source">GitHub Pages + 15 QR Proofs • Pages 16–73</div>
+        </article>
+        <article class="kpi-card gold">
+          <div class="kpi-value">18 Courses + 60h</div>
+          <div class="kpi-label">ASU TESOL, Cambridge, AI &amp; Workshops</div>
+          <div class="kpi-source">ETEC Licensed • Pages 6, 14, 62</div>
+        </article>
+      </section>
+
+      <div id="searchEmptyState" class="empty-state-box" hidden>
+        <p style="margin:0 0 10px;font-weight:700;color:var(--navy-900);">No portfolio criteria matched your search query.</p>
+        <button type="button" class="btn btn-primary" id="clearSearchBtn">Clear Search Filter</button>
+      </div>
+
+      <div id="sectionsContainer"></div>
+
+      <section class="appendix-panel" id="international-frameworks" aria-labelledby="frameworks-heading">
+        <div class="criterion-header">
+          <div>
+            <div class="criterion-badge-row">
+              <span class="criterion-num">RECRUITMENT LENS</span>
+              <span class="page-pill">Internal Evidence Mapping — Not Formal Accreditation</span>
+            </div>
+            <h2 id="frameworks-heading" class="criterion-title-en">International Teaching Standards &amp; 21-Competency Evidence Matrix</h2>
+            <p class="criterion-title-ar" lang="ar" dir="rtl">مواءمة الشواهد الموثقة مع المعايير الدولية والكفايات المهنية الـ 21</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 10px;color:var(--navy-900);">International Educational Frameworks Alignment</h3>
+        <div class="competency-grid" id="frameworksGrid" style="margin-bottom:22px;"></div>
+
+        <h3 style="margin:0 0 10px;color:var(--navy-900);">21 Documented Professional Competencies (Strictly Evidence-Linked)</h3>
+        <div class="competency-grid" id="competencyGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="exec-footer" id="siteFooter">
+    <div class="exec-footer-inner">
+      <div>
+        <strong>Hamada Mohamed Dife</strong> — International Professional Teaching Portfolio (Preserved 18 Criteria + SCORM 1.2 Course, 74 Pages).
+        <br>Original source preserved byte-for-byte in <code>backup_original/</code>. Public student names masked to initials.
+      </div>
+      <div class="footer-links-row">
+        <a href="mailto:hamadadife09@gmail.com">hamadadife09@gmail.com</a>
+        <a href="https://www.linkedin.com/in/hamadadife" target="_blank" rel="noopener">LinkedIn <span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://am.edu.sa/" target="_blank" rel="noopener">Ajyal Al-Mawaheb Schools <span class="sr-only">(opens in new tab)</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" hidden aria-label="Back to top">↑ Top</button>
+
+  <!-- HR 60s Quick Review Modal -->
+  <div class="modal-backdrop" id="hrModal" role="dialog" aria-modal="true" aria-labelledby="hrModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="hrModalTitle" style="margin:0;color:var(--navy-900);font-size:1.25rem;">HR 60-Second Executive Quick Review</h2>
+          <p style="margin:2px 0 0;font-size:0.84rem;color:var(--ink-muted);">Verified Credentials, Leadership Roles, Measurable Evidence &amp; Downloads</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="closeHrModalBtn" aria-label="Close (Esc) HR Quick Review">Close (Esc)</button>
+      </div>
+      <div class="modal-body" id="hrModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Certificate & Archival Plate Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-panel">
+      <div class="lightbox-toolbar">
+        <div>
+          <h2 id="lightboxTitle" style="margin:0;font-size:1rem;font-weight:800;display:inline-block;">Page Preview</h2>
+          <span id="lightboxMeta" style="margin-left:10px;font-size:0.82rem;color:#CBD5E1;"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-outline" id="lbPrevBtn" aria-label="← Prev page">← Prev</button>
+          <button type="button" class="btn btn-outline" id="lbNextBtn" aria-label="Next → page">Next →</button>
+          <button type="button" class="btn btn-outline" id="lbFitBtn" aria-label="Fit Page in viewport">Fit Page</button>
+          <button type="button" class="btn btn-outline" id="lbZoomOutBtn" aria-label="− Zoom out">− Zoom</button>
+          <button type="button" class="btn btn-outline" id="lbZoomResetBtn" aria-label="100% zoom reset">100%</button>
+          <button type="button" class="btn btn-outline" id="lbZoomInBtn" aria-label="+ Zoom in">+ Zoom</button>
+          <a class="btn btn-gold" id="lbDownload300Btn" href="#" target="_blank" rel="noopener">Open 300 PPI Master <span class="sr-only">(opens in new tab)</span></a>
+          <button type="button" class="btn btn-crimson" id="closeLightboxBtn" aria-label="Close (Esc) lightbox">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage" tabindex="0">
+        <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Portfolio page preview">
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Interactive SCORM 1.2 Course Modal -->
+  <div class="modal-backdrop" id="scormModal" role="dialog" aria-modal="true" aria-labelledby="scormModalTitle" hidden>
+    <div class="scorm-modal-panel">
+      <div class="lightbox-toolbar">
+        <div>
+          <h2 id="scormModalTitle" style="margin:0;font-size:1rem;font-weight:800;display:inline-block;">دورة Google Antigravity التفاعلية (ADL SCORM 1.2)</h2>
+        </div>
+        <div class="lightbox-controls">
+          <a class="btn btn-gold" href="courses/antigravity-scorm12/res/index.html" target="_blank" rel="noopener">Open Full Tab ↗ <span class="sr-only">(opens in new tab)</span></a>
+          <button type="button" class="btn btn-crimson" id="closeScormModalBtn" aria-label="Close (Esc) SCORM player">Close (Esc)</button>
+        </div>
+      </div>
+      <iframe id="scormIframe" class="scorm-iframe" title="Google Antigravity Interactive SCORM 1.2 Course" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <script src="scripts/portfolio-data.js"></script>
+  <script src="scripts/portfolio-app.js"></script>
+  <script src="scripts/flipbook.js"></script>
+</body>
+</html>
