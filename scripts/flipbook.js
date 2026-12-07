@@ -53,15 +53,9 @@
         links.push({ type: "url", label: `${app.title} ↗`, url: app.url });
       }
     });
-    if (pages.includes(44)) {
-      links.push({ type: "url", label: "Verify Parents' Evaluation QR ↗", url: "https://me-qr.com/Zogl3O4B" });
-    }
     if (pages.includes(51)) {
       links.push({ type: "url", label: "Activity 1 QR (Football) ↗", url: "https://me-qr.com/G2QgqHZI" });
       links.push({ type: "url", label: "Activity 4 QR (Young Teacher) ↗", url: "https://me-qr.com/oxId7dUo" });
-    }
-    if (pages.includes(60)) {
-      links.push({ type: "url", label: "Verify Syllabus QR ↗", url: "https://me-qr.com/TZqEVBBi" });
     }
     if (pages.includes(65)) {
       links.push({ type: "url", label: "Ajyal Al-Mawaheb Portal ↗", url: "https://am.edu.sa/" });
@@ -377,7 +371,11 @@
     });
 
     // Expose hook for Executive View "Flipbook" switch
-    window.PORTFOLIO_FLIPBOOK = { goToBookPage, setViewMode, openScormModal, jumpSection };
+    window.PORTFOLIO_FLIPBOOK = {
+      goToBookPage, setViewMode, openScormModal, jumpSection, nextSpread, prevSpread,
+      isAtEnd: () => getSpreadPages(currentSinglePage).includes(TOTAL_BOOK_PAGES),
+      currentPages: () => getSpreadPages(currentSinglePage)
+    };
   }
 
   init();

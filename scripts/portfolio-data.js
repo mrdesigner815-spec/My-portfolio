@@ -221,7 +221,7 @@ window.PORTFOLIO_DATA = {
   competencyMatrix: [
     { domain: "Teaching & Learning", evidence: "Pages 28, 45–49, 53–56, 69–71", proof: "Rated Excellent (5/5) overall by Al-Khobar Education Office Supervisor; 20/20 positive indicators in Peer Applied Lesson; sample Grade 6A student daily scorecard (n=1, M. B. A.) rated 5.0/5.0 across 8 observed classroom indicators." },
     { domain: "Classroom Management", evidence: "Pages 28, 45–47, 55, 70", proof: "Commended for seamless lesson recovery during smart-board outage, high-harmony discipline, and structured time pacing." },
-    { domain: "Curriculum Planning", evidence: "Pages 5, 58–60", proof: "Primary delivery of English World 5/6 & Top Goal 2/3 (26 weekly Grade 5 sessions + QR syllabus), backed by prior SAT/IGCSE teaching (2018–2021) and documented familiarity with IB, Oxford Discover, Harcourt, Common Core & Close Up." },
+    { domain: "Curriculum Planning", evidence: "Pages 5, 58–60", proof: "Primary delivery of English World 5/6 & Top Goal 2/3 (26 weekly Grade 5 sessions + syllabus plan), backed by prior SAT/IGCSE teaching (2018–2021) and documented familiarity with IB, Oxford Discover, Harcourt, Common Core & Close Up." },
     { domain: "Differentiated Instruction", evidence: "Pages 39–42, 46", proof: "Three individualized Grade 6 learner profiles matched via multi-modal differentiation (Visual-Kinesthetic, Structural-Logical, and Auditory-Interactive support tracks)." },
     { domain: "Constructivist Learning", evidence: "Pages 16–19, 46, 62", proof: "12-hour Constructivist Theory workshop; student goal extraction and 3-attempt scaffolded discovery in web question banks." },
     { domain: "Guided Discovery", evidence: "Pages 16–19, 46", proof: "Students infer lesson objectives and construct vocabulary meanings independently before explicit confirmation." },
@@ -520,8 +520,8 @@ window.PORTFOLIO_DATA = {
       pageRangeLabel: "Pages 43–65 (incl. Teacher's Day, Platform Evaluation & Parents' Praise)",
       roles: ["teacher", "coordinator", "supervisor", "academic_coord", "trainer"],
       frameworks: ["UK Teachers' Standards", "Peer Observation & Stakeholder Feedback"],
-      summaryEn: "Brings together appreciation recognition (Page 43), QR-verified Parent Evaluation records (Page 44 — https://me-qr.com/Zogl3O4B), Academic Supervision Visit #1 (9/10/2024, Grade 5D), Peer Applied Lesson Observation by Mr. Mohammed Hassan Al-Talini (20/20 positive indicators: 15 Strongly Agree, 5 Agree), and a 29-item Classroom Observation Checklist (11 Dec 2023, Class 5/C).",
-      summaryAr: "توثيق شهادات الشكر والتقدير، ورمز QR الموثق لتقييم أولياء الأمور، واستمارة الزيارة الإشرافية الأولى (9/10/2024)، واستمارة زيارة الدروس التطبيقية بمؤشرات إيجابية كاملة (100% موافقة وتأييد قوي عبر 20 مؤشراً)، وقائمة الملاحظة الصفية ذات الـ 29 مؤشراً (11 ديسمبر 2023).",
+      summaryEn: "Brings together appreciation recognition (Page 43), Parent Evaluation records (Page 44), Academic Supervision Visit #1 (9/10/2024, Grade 5D), Peer Applied Lesson Observation by Mr. Mohammed Hassan Al-Talini (20/20 positive indicators: 15 Strongly Agree, 5 Agree), and a 29-item Classroom Observation Checklist (11 Dec 2023, Class 5/C).",
+      summaryAr: "توثيق شهادات الشكر والتقدير، وتقييم أولياء الأمور، واستمارة الزيارة الإشرافية الأولى (9/10/2024)، واستمارة زيارة الدروس التطبيقية بمؤشرات إيجابية كاملة (100% موافقة وتأييد قوي عبر 20 مؤشراً)، وقائمة الملاحظة الصفية ذات الـ 29 مؤشراً (11 ديسمبر 2023).",
       cards: [
         {
           title: "Teacher's Day Honoring, Platform Evaluation 9.67/10 & 19 Parents' Praise Messages",
@@ -537,7 +537,7 @@ window.PORTFOLIO_DATA = {
           action: "Collected parent feedback via QR verification, hosted applied demonstration lessons using attention grabbers and Think-Pair-Share, and underwent structured 29-item classroom checklists.",
           outcome: "Peer observer recorded 15 'Strongly Agree' and 5 'Agree' ratings (0 neutral/disagree); Academic Supervision cited engaging instructions, active peer learning, and clear, accurate pronunciation.",
           impact: "High multi-stakeholder trust supporting readiness for Head of Department / Lead Trainer roles.",
-          evidence: "Page 44 QR (me-qr.com/Zogl3O4B), Page 45 Visit #1, Page 46 Peer Form, Pages 47–49 Checklist"
+          evidence: "Page 44 Parents Evaluation, Page 45 Visit #1, Page 46 Peer Form, Pages 47–49 Checklist"
         }
       ],
       privacyNotes: "Parents' Praise: parent names, profile photos and personal data in all WhatsApp screenshots are blurred; message text is shown unedited.",
@@ -641,16 +641,16 @@ window.PORTFOLIO_DATA = {
       pageRangeLabel: "Pages 59–60 + Grade 6 Term 1 (1448 H) Plan",
       roles: ["teacher", "coordinator", "supervisor", "curriculum"],
       frameworks: ["Curriculum Pacing & Alignment"],
-      summaryEn: "Provides the Primary Stage Grade 5 First-Term syllabus distribution plan verified through a dedicated digital QR record (https://me-qr.com/TZqEVBBi), balancing Ministerial and Advanced English tracks.",
-      summaryAr: "خطة توزيع المنهج الوزاري والمتقدم للمرحلة الابتدائية (الصف الخامس — الفصل الأول) موثقة رقمياً عبر رمز QR للتحقق الفوري.",
+      summaryEn: "Provides the Primary Stage Grade 5 First-Term syllabus distribution plan across the term weeks, balancing Ministerial and Advanced English tracks.",
+      summaryAr: "خطة توزيع المنهج الوزاري والمتقدم للمرحلة الابتدائية (الصف الخامس — الفصل الأول) موزعة على أسابيع الفصل الدراسي.",
       cards: [
         {
-          title: "QR-Verified Dual-Track Syllabus Pacing (Pages 59–60)",
+          title: "Dual-Track Syllabus Pacing (Pages 59–60)",
           challenge: "Harmonize Ministerial curriculum milestones with Advanced English enrichment without schedule slippage.",
-          action: "Published a structured First-Term Grade 5 syllabus distribution plan accessible via QR verification.",
+          action: "Published a structured First-Term Grade 5 syllabus distribution plan shared with the department.",
           outcome: "Transparent pacing visible to supervisors, parents, and department peers.",
           impact: "Zero pacing gaps prior to periodic and final examinations.",
-          evidence: "Pages 59–60 + Verified QR (me-qr.com/TZqEVBBi)"
+          evidence: "Pages 59–60 Syllabus Distribution Plan"
         }
       ]
     },

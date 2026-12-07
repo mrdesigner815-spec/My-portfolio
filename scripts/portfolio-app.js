@@ -356,14 +356,6 @@
 
     if (sec.num === "12") {
       html += renderSvgPeerObservationChart();
-      html += `
-        <div class="viz-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div>
-            <strong>Parents' Evaluation Records Verification (Page 44)</strong>
-            <div style="font-size:0.84rem;color:var(--ink-muted);">Decoded QR link preserved directly from Page 44.</div>
-          </div>
-          <a class="btn btn-gold" href="https://me-qr.com/Zogl3O4B" target="_blank" rel="noopener">Verify Parents' Evaluation QR ↗ <span class="sr-only">(opens in new tab)</span></a>
-        </div>`;
     }
 
     if (sec.num === "13") {
@@ -393,17 +385,6 @@
 
     if (sec.num === "14") {
       html += renderSvgSupervisorRubricChart();
-    }
-
-    if (sec.num === "16") {
-      html += `
-        <div class="viz-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div>
-            <strong>Grade 5 First-Term Syllabus Verification (Page 60)</strong>
-            <div style="font-size:0.84rem;color:var(--ink-muted);">Decoded QR link from Page 60 ("Scan to verify the syllabus").</div>
-          </div>
-          <a class="btn btn-gold" href="https://me-qr.com/TZqEVBBi" target="_blank" rel="noopener">Verify Syllabus Plan QR ↗ <span class="sr-only">(opens in new tab)</span></a>
-        </div>`;
     }
 
     if (sec.num === "17") {
