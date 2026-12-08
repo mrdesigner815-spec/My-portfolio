@@ -749,7 +749,7 @@ window.PORTFOLIO_DATA = {
     total: order.length,
     keyAt: (pos) => order[Math.max(1, Math.min(order.length, pos)) - 1],
     posOf: (key) => order.findIndex((k) => String(k) === String(key)) + 1,
-    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp`,
+    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp?v=20261208`,
     videos: {
       "43c": { src: "assets/media/teachers-day-honoring.mp4", poster: "assets/media/teachers-day-honoring-poster.jpg", rect: {"x": 0.30625, "y": 0.26525198938992045, "w": 0.3875, "h": 0.484526967285588} }
     }
