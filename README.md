@@ -1,4 +1,4 @@
-# My portofolie — International Professional Teaching Portfolio (Interactive Flipbook)
+# My portfolio — International Professional Teaching Portfolio (Interactive Flipbook)
 
 **Educator:** Hamada Mohamed Dife (الأستاذ حمادة محمد ضيف حسانين)  
 **Experience:** 10+ Years ESL, SAT & IGCSE Instruction | Curriculum & Instructional Designer | Educational AI Specialist  
