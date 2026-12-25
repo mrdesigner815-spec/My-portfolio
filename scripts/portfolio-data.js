@@ -167,7 +167,8 @@ window.PORTFOLIO_DATA = {
     { id: 4, titleAr: "التحضير المتميز للحصة واستخدام أدوات متنوعة", titleEn: "Exemplary Lesson Preparation & Multi-Tool Integration", date: "Undated in source", score: null, supervisor: "غير مذكور", note: "Positive entry recorded without numeric score in source screenshot." },
     { id: 5, titleAr: "متابعة الأعمال التحريرية وتطوير مهارات الكتابة", titleEn: "Written Work Follow-up & Writing Skills Growth", date: "Undated in source", score: 9.0, supervisor: "محمود عبد الرازق", note: "Commended for sustained grading that develops student writing proficiency." },
     { id: 6, titleAr: "تقدير جهود متابعة الأعمال التحريرية", titleEn: "Written Follow-up Appreciation", date: "Undated in source", score: 8.4, supervisor: "محمود عبد الرازق", note: "Formal commendation for consistent follow-up across the preceding term." },
-    { id: 7, titleAr: "تقرير الزيارة الصفية (English World Class 5, Unit 4)", titleEn: "Classroom Observation — Class 5 Unit 4 Composition", date: "26 Nov 2024", score: 9.0, supervisor: "محمود عبد الرازق", note: "8 documented strengths: resilient lead-in during smart-board issue, discussion, TPR, online bridging, pacing." }
+    { id: 7, titleAr: "متابعة الأعمال التحريرية - الفترة الثانية - الفصل الأول 1448", titleEn: "Written Work Follow-up — Period 2, Term 1", date: "1448 H T1 P2", score: 9.52, supervisor: "محمود عبد الرازق", note: "Overall average rose from 8.49 to 9.52; 5A highest at 9.75, 6B up from 7.67 to 9.4, 6A up from 8 to 9.4; all 14 written tasks graded A or B." },
+    { id: 8, titleAr: "تقرير الزيارة الصفية (English World Class 5, Unit 4)", titleEn: "Classroom Observation — Class 5 Unit 4 Composition", date: "26 Nov 2024", score: 9.0, supervisor: "محمود عبد الرازق", note: "8 documented strengths: resilient lead-in during smart-board issue, discussion, TPR, online bridging, pacing." }
   ],
 
   schoolActivities: [
@@ -451,14 +452,14 @@ window.PORTFOLIO_DATA = {
       pageRangeLabel: "Pages 25–28",
       roles: ["teacher", "coordinator", "supervisor", "academic_coord"],
       frameworks: ["UK Teachers' Standards", "Evidence-Based Teacher Evaluation"],
-      summaryEn: "Presents 7 official entries from the Ajyal Al-Mawaheb Communication System ('سجل الإنجازات والملاحظات الإيجابية'), documenting consistently high supervisory ratings (9.0, 9.6, 9.0, unrecorded #4, 9.0, 8.4, 9.0 out of 10), 100% online drill completion, sustained writing feedback, and a detailed 8-strength classroom observation report (26 Nov 2024).",
-      summaryAr: "توثيق رسمي لـ 7 تقارير وملاحظات إيجابية من نظام التواصل بالمدرسة بتوقيع المشرفين (أ. مصطفى عبد الرحمن وأ. محمود عبد الرازق)، بدرجات تتراوح بين 8.4 و9.6 من 10، بما يشمل إنجاز 100% من التدريبات الذاتية على المنصة وتقرير الزيارة الصفية المفصل بتاريخ 26 نوفمبر 2024.",
+      summaryEn: "Presents 8 official entries from the Ajyal Al-Mawaheb Communication System ('سجل الإنجازات والملاحظات الإيجابية'), documenting consistently high supervisory ratings (9.0, 9.6, 9.0, unrecorded #4, 9.0, 8.4, 9.52, 9.0 out of 10), 100% online drill completion, sustained writing feedback, and a detailed 8-strength classroom observation report (26 Nov 2024).",
+      summaryAr: "توثيق رسمي لـ 8 تقارير وملاحظات إيجابية من نظام التواصل بالمدرسة بتوقيع المشرفين (أ. مصطفى عبد الرحمن وأ. محمود عبد الرازق)، بدرجات تتراوح بين 8.4 و9.6 من 10، بما يشمل إنجاز 100% من التدريبات الذاتية على المنصة ومتابعة الأعمال التحريرية للفترة الثانية من الفصل الأول 1448 بدرجة 9.52، وتقرير الزيارة الصفية المفصل بتاريخ 26 نوفمبر 2024.",
       cards: [
         {
           title: "Sustained Supervisory Excellence & Resilient Instruction (Pages 25–28)",
-          challenge: "Maintain consistent instructional quality, timely written feedback, and technical resilience across multiple academic terms (1444–1446 H).",
+          challenge: "Maintain consistent instructional quality, timely written feedback, and technical resilience across multiple academic terms (1444–1448 H).",
           action: "Submitted advanced-level reports ahead of deadlines, tracked individual Grade 5 handwriting & drill gaps, achieved 100% platform self-practice compliance, and adapted seamlessly with TPR and discussion when a classroom smart board failed on 26 Nov 2024.",
-          outcome: "7/7 positive supervisory logs (scores 9.0, 9.6, 9.0, unrecorded #4, 9.0, 8.4, 9.0 / 10) and 8 specific strengths cited in the Nov 2024 visit.",
+          outcome: "8/8 positive supervisory logs (scores 9.0, 9.6, 9.0, unrecorded #4, 9.0, 8.4, 9.52, 9.0 / 10) and 8 specific strengths cited in the Nov 2024 visit.",
           impact: "Demonstrates dependable day-to-day instructional leadership under real classroom constraints.",
           evidence: "Pages 25–28 Communication System Logs & Visit Report"
         }
@@ -749,7 +750,7 @@ window.PORTFOLIO_DATA = {
     total: order.length,
     keyAt: (pos) => order[Math.max(1, Math.min(order.length, pos)) - 1],
     posOf: (key) => order.findIndex((k) => String(k) === String(key)) + 1,
-    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp?v=20261208`,
+    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp?v=20261225`,
     videos: {
       "43c": { src: "assets/media/teachers-day-honoring.mp4", poster: "assets/media/teachers-day-honoring-poster.jpg", rect: {"x": 0.30625, "y": 0.26525198938992045, "w": 0.3875, "h": 0.484526967285588} }
     }

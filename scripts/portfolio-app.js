@@ -65,11 +65,12 @@
       { label: "#3 (1446 T3)", val: 9.0 },
       { label: "#4 (N/R)", val: null },
       { label: "#5 (Writing)", val: 9.0 },
-      { label: "#6 (Follow-up)", val: 8.4 },
-      { label: "#7 (Nov 2024)", val: 9.0 }
+      { label: "#6 (Written)", val: 8.4 },
+      { label: "#7 (1448 T1)", val: 9.52 },
+      { label: "#8 (Visit)", val: 9.0 }
     ];
-    const barW = 58;
-    const gap = 24;
+    const barW = 50;
+    const gap = 23;
     const baseY = 174;
     const scaleY = 13.5;
 
@@ -87,7 +88,7 @@
         return `
           <rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="5" fill="#0F2342"/>
           <rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="5" rx="2" fill="#B68A35"/>
-          <text x="${x + barW / 2}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0F2342">${s.val.toFixed(1)}</text>
+          <text x="${x + barW / 2}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0F2342">${Number.isInteger(s.val * 10) ? s.val.toFixed(1) : s.val}</text>
           <text x="${x + barW / 2}" y="${baseY + 20}" text-anchor="middle" font-size="12" fill="#334155">${s.label}</text>`;
       })
       .join("");
@@ -97,8 +98,8 @@
         <h3 class="viz-title">Supervisory Communication-System Score Trend (Out of 10)</h3>
         <p class="viz-subtitle">Source: Pages 25–28 official school logs. Entry #4 is shown as an empty dashed slot (N/R) because no numeric grade appeared in the original screenshot. Online drill completion (#3): 100%.</p>
         <svg viewBox="0 0 640 218" width="100%" role="img" aria-labelledby="supChartTitle supChartDesc">
-          <title id="supChartTitle">Supervisory Evaluation Scores Across 7 Logged Entries</title>
-          <desc id="supChartDesc">Bar chart showing scores 9.0, 9.6, 9.0, unrecorded slot for entry 4, 9.0, 8.4, and 9.0 out of 10.</desc>
+          <title id="supChartTitle">Supervisory Evaluation Scores Across 8 Logged Entries</title>
+          <desc id="supChartDesc">Bar chart showing scores 9.0, 9.6, 9.0, unrecorded slot for entry 4, 9.0, 8.4, 9.52, and 9.0 out of 10.</desc>
           <line x1="34" y1="${baseY}" x2="620" y2="${baseY}" stroke="#94A3B8" stroke-width="1.5"/>
           <line x1="34" y1="${baseY - 5 * scaleY}" x2="620" y2="${baseY - 5 * scaleY}" stroke="#E2E8F0" stroke-dasharray="4 4"/>
           <line x1="34" y1="${baseY - 10 * scaleY}" x2="620" y2="${baseY - 10 * scaleY}" stroke="#E2E8F0" stroke-dasharray="4 4"/>
@@ -313,7 +314,7 @@
                   <td><strong>${row.id}</strong></td>
                   <td><strong>${escapeHtml(row.titleEn)}</strong><br><span lang="ar" dir="rtl" style="font-size:0.8rem;color:var(--ink-muted);">${escapeHtml(row.titleAr)}</span></td>
                   <td>${escapeHtml(row.date)}</td>
-                  <td><strong>${row.score === null ? "N/R" : row.score.toFixed(1) + " / 10"}</strong></td>
+                  <td><strong>${row.score === null ? "N/R" : (Number.isInteger(row.score * 10) ? row.score.toFixed(1) : row.score) + " / 10"}</strong></td>
                   <td lang="ar" dir="rtl" style="text-align:right;">${escapeHtml(row.supervisor)}</td>
                   <td>${escapeHtml(row.note)}</td>
                 </tr>`
