@@ -620,7 +620,7 @@
 
       <h3 style="margin:0 0 8px;color:var(--navy-900);font-size:1rem;">Recruitment-Ready Deliverables &amp; Contact</h3>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-        <a class="btn btn-primary" href="deliverables/Hamada_Dife_International_Teaching_Portfolio_Enhanced_A4_300PPI.pdf?v=20261226" target="_blank" rel="noopener">Download Enhanced A4 PDF Portfolio <span class="sr-only">(opens in new tab)</span></a>
+        <a class="btn btn-primary" href="deliverables/Hamada_Dife_International_Teaching_Portfolio_Enhanced_A4_300PPI.pdf?v=20261226c" target="_blank" rel="noopener">Download Enhanced A4 PDF Portfolio <span class="sr-only">(opens in new tab)</span></a>
         <a class="btn btn-gold" href="deliverables/Hamada_Dife_HR_Executive_Summary.pdf" target="_blank" rel="noopener">Download HR Executive Summary (PDF) <span class="sr-only">(opens in new tab)</span></a>
         <a class="btn btn-outline" href="deliverables/Hamada_Dife_ATS_Professional_Profile.docx" download>Download ATS Profile (DOCX)</a>
         <a class="btn btn-outline" href="deliverables/Technical_and_QA_Executive_Report.pdf" target="_blank" rel="noopener">Technical &amp; QA Report (PDF) <span class="sr-only">(opens in new tab)</span></a>
