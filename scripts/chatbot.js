@@ -91,9 +91,9 @@
     },
     {
       id: "innovations",
-      keys: ["ابتكار", "ابتكارات", "ابتكاراتي", "مبتكر", "اختراع", "تحليل البيانات", "brainquake", "tracker", "innovation", "innovations", "innovative", "invented", "data analysis"],
-      ar: "ابتكر موقعين تعليميين لفصوله:\n• Brainquake: اختبارات مباشرة يدخلها الطلاب من الآيباد، مع تقارير تشخيصية حسب الوحدة والمهارة.\n• Ajyal Class Tracker: تقييم يومي لثماني مهارات صفية مع تحليل إحصائي أسبوعي.\nتجد العرض في الصفحات 104 – 107، وكل البيانات فيه تجريبية.",
-      en: "He created two educational web apps for his classroom:\n• Brainquake: live quizzes students join from their iPads, with diagnostic reports by unit and skill.\n• Ajyal Class Tracker: daily ratings of eight classroom skills with a weekly statistical analysis.\nSee pages 104–107; all data shown there is demo data."
+      keys: ["ابتكار", "ابتكارات", "ابتكاراتي", "مبتكر", "اختراع", "تحليل البيانات", "brainquake", "tracker", "test reports", "فجوات", "innovation", "innovations", "innovative", "invented", "data analysis"],
+      ar: "ابتكر ثلاثة مواقع تعليمية لفصوله:\n• Brainquake: اختبارات مباشرة يدخلها الطلاب من الآيباد، مع تقارير تشخيصية حسب الوحدة والمهارة.\n• Ajyal Class Tracker: تقييم يومي لثماني مهارات صفية مع تحليل إحصائي أسبوعي.\n• Ajyal English Test Reports: تقارير اختبارات تكشف الفجوات التعليمية ونقاط القوة والضعف.\nتجد العرض في الصفحات 104 – 109، وكل البيانات فيه وهمية.",
+      en: "He created three educational web apps for his classroom:\n• Brainquake: live quizzes students join from their iPads, with diagnostic reports by unit and skill.\n• Ajyal Class Tracker: daily ratings of eight classroom skills with a weekly statistical analysis.\n• Ajyal English Test Reports: test reports that reveal learning gaps, strengths and weaknesses.\nSee pages 104–109; all data shown there is demo data."
     },
     {
       id: "achievements",
