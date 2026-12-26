@@ -737,13 +737,44 @@ window.PORTFOLIO_DATA = {
           evidence: "Antigravity_Interactive_SCORM12.zip + Book Pages 72–73 (Intro & Live QR Access Plate)"
         }
       ]
+    },
+    {
+      num: "20",
+      id: "sec-20-edtech-innovations",
+      titleAr: "ابتكاراتي التعليمية: مواقع وتطبيقات",
+      titleEn: "My EdTech Innovations: Brainquake & Ajyal Class Tracker",
+      pages: ["73a", "73b", "73c", "73d"],
+      pageRangeLabel: "Book Pages 104–107 (Added Section)",
+      roles: ["teacher", "curriculum", "instructional", "edtech", "ai_designer", "ai_integration"],
+      frameworks: ["Data-Driven Instruction", "Formative Assessment", "ISTE Designer & Analyst"],
+      summaryEn: "Two educational web apps created by Hamada Dife for his classroom. Brainquake runs live quizzes that students join from their iPads and turns their answers into diagnostic reports by unit and skill. Ajyal Class Tracker records daily ratings of eight classroom skills and produces a weekly statistical analysis. This section is a showcase only: every name and score shown is demo data.",
+      summaryAr: "موقعان تعليميان ابتكرهما الأستاذ حمادة ضيف لفصوله. Brainquake للاختبارات المباشرة التي يدخلها الطلاب من الآيباد، ويحوّل إجاباتهم إلى تقارير تشخيصية حسب الوحدة والمهارة. وAjyal Class Tracker لتقييم ثماني مهارات صفية يومياً مع تحليل إحصائي أسبوعي. القسم للعرض فقط، وكل الأسماء والدرجات الظاهرة فيه تجريبية.",
+      cards: [
+        {
+          title: "Brainquake — Live Classroom Challenges & Diagnostic Reports",
+          challenge: "Involve every student in the same moment and see exactly what the class has not mastered yet.",
+          action: "Created a live quiz web app with iPad entry, 32 dream-job characters, speed points and streaks, three play modes, a question bank and post-challenge review.",
+          outcome: "Each challenge produces class averages by unit and skill, the hardest questions, and a personal report with strengths and areas to study.",
+          impact: "Reteaching, small-group support and enrichment can be planned from evidence.",
+          evidence: "Book Pages 105–106 (app screens with demo data)"
+        },
+        {
+          title: "Ajyal Class Tracker — Daily Assessment & Weekly Analysis",
+          challenge: "Follow classroom performance consistently, beyond test scores.",
+          action: "Created a tracker that rates eight skills from 1 to 5 during the lesson, with daily PDF reports, a rule-based weekly award and a fair seating planner.",
+          outcome: "A weekly report shows the overall percentage, change from the previous period, radar and bar charts, strengths and skills below 3 out of 5.",
+          impact: "Turns everyday observations into a clear picture of progress.",
+          evidence: "Book Page 107 (app screens with demo data)"
+        }
+      ],
+      privacyNotes: "Showcase only: no access links, QR codes or join codes. All student names, scores and ratings in the screenshots are fictional demo data."
     }
   ]
 };
 
 // BOOK ORDER — maps flipbook positions (1..N) to page image keys (book_pages/book_page_<key>_hd.webp)
 (function () {
-  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, "58n", 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, "58n", 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, "73a", "73b", "73c", "73d", 74];
   const keyStr = (k) => (typeof k === "number" ? String(k).padStart(2, "0") : String(k));
   window.PORTFOLIO_BOOK = {
     order,

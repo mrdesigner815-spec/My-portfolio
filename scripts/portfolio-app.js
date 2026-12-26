@@ -493,8 +493,8 @@
           <div class="criterion-header">
             <div>
               <div class="criterion-badge-row">
-                <span class="criterion-num">CRITERION ${sec.num} / 18</span>
-                <span class="page-pill">Original ${escapeHtml(sec.pageRangeLabel)}</span>
+                <span class="criterion-num">CRITERION ${sec.num} / 20</span>
+                <span class="page-pill">${sec.num === "20" ? "" : "Original "}${escapeHtml(sec.pageRangeLabel)}</span>
                 <span class="role-outside-pill" hidden>Outside selected role filter</span>
               </div>
               <h2 id="${sec.id}-h" class="criterion-title-en">${escapeHtml(sec.titleEn)}</h2>
@@ -660,9 +660,9 @@
 
     const status = document.getElementById("searchStatus");
     if (query) {
-      status.textContent = `Showing ${visibleCount} of 19 criteria matching "${query}"`;
+      status.textContent = `Showing ${visibleCount} of 20 criteria matching "${query}"`;
     } else if (activeRoleFilter !== "all") {
-      status.textContent = `Highlighting criteria matched to "${activeRoleFilter}" (all 19 criteria remain in original order)`;
+      status.textContent = `Highlighting criteria matched to "${activeRoleFilter}" (all 20 criteria remain in original order)`;
     } else {
       status.textContent = "";
     }
@@ -752,13 +752,13 @@
     railToggle.addEventListener("click", () => {
       const isOpen = rail.classList.toggle("rail-open");
       railToggle.setAttribute("aria-expanded", String(isOpen));
-      railToggle.textContent = isOpen ? "Hide Criteria List" : "Browse 18 Criteria";
+      railToggle.textContent = isOpen ? "Hide Criteria List" : "Browse 20 Criteria";
     });
     document.getElementById("criteriaRailList").addEventListener("click", (ev) => {
       if (ev.target.closest(".rail-link") && window.innerWidth <= 1080) {
         rail.classList.remove("rail-open");
         railToggle.setAttribute("aria-expanded", "false");
-        railToggle.textContent = "Browse 18 Criteria";
+        railToggle.textContent = "Browse 20 Criteria";
       }
     });
 

@@ -90,6 +90,12 @@
       en: "He applies EdTech and AI in practice: 8 live interactive web apps (question banks and vocabulary hubs with audio and feedback), a SCORM 1.2 interactive course (Google Antigravity), and tools such as Quizizz, Kahoot, Wordwall, ClassPoint and ClassDojo. Trained in Generative AI (Microsoft & LinkedIn), prompt engineering (Dubai) and building AI employees (Claude Lab)."
     },
     {
+      id: "innovations",
+      keys: ["ابتكار", "ابتكارات", "ابتكاراتي", "مبتكر", "اختراع", "تحليل البيانات", "brainquake", "tracker", "innovation", "innovations", "innovative", "invented", "data analysis"],
+      ar: "ابتكر موقعين تعليميين لفصوله:\n• Brainquake: اختبارات مباشرة يدخلها الطلاب من الآيباد، مع تقارير تشخيصية حسب الوحدة والمهارة.\n• Ajyal Class Tracker: تقييم يومي لثماني مهارات صفية مع تحليل إحصائي أسبوعي.\nتجد العرض في الصفحات 104 – 107، وكل البيانات فيه تجريبية.",
+      en: "He created two educational web apps for his classroom:\n• Brainquake: live quizzes students join from their iPads, with diagnostic reports by unit and skill.\n• Ajyal Class Tracker: daily ratings of eight classroom skills with a weekly statistical analysis.\nSee pages 104–107; all data shown there is demo data."
+    },
+    {
       id: "achievements",
       keys: ["انجاز", "انجازات", "تقييم", "ممتاز", "مشرف", "زياره", "تميز", "جوائز", "شكر", "achievement", "achievements", "rating", "evaluation", "supervisor", "excellent", "award", "awards", "recognition"],
       ar: "من أبرز إنجازاته:\n• تقييم «ممتاز 5/5» من مشرف مكتب التعليم بالخبر (أغسطس 2023).\n• 20/20 مؤشراً إيجابياً في زيارة الدرس التطبيقي من زميل.\n• درجات متابعة إشرافية بين 8.4 و9.6 من 10.\n• لقب «المعلم المثالي» وتكريم في يوم المعلم وشهادات شكر وتقدير.\n• ثناء موثّق من أولياء الأمور.",

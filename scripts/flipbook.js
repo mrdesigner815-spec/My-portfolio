@@ -297,6 +297,7 @@
     document.getElementById("fbPrevBtn").addEventListener("click", prevSpread);
     document.getElementById("fbNextBtn").addEventListener("click", nextSpread);
     document.getElementById("fbJumpScormBtn").addEventListener("click", () => goToBookPage(BOOK.posOf(72), "next"));
+    document.getElementById("fbJumpInnovBtn").addEventListener("click", () => goToBookPage(BOOK.posOf("73a"), "next"));
     document.getElementById("fbSlider").addEventListener("input", (e) => goToBookPage(Number(e.target.value), null));
 
     document.getElementById("fbToggleTocBtn").addEventListener("click", (e) => {
