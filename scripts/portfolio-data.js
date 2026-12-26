@@ -742,13 +742,13 @@ window.PORTFOLIO_DATA = {
       num: "20",
       id: "sec-20-edtech-innovations",
       titleAr: "ابتكاراتي التعليمية: مواقع وتطبيقات",
-      titleEn: "My EdTech Innovations: Brainquake & Ajyal Class Tracker",
-      pages: ["73a", "73b", "73c", "73d"],
-      pageRangeLabel: "Book Pages 104–107 (Added Section)",
+      titleEn: "My EdTech Innovations: Brainquake, Ajyal Class Tracker & English Test Reports",
+      pages: ["73a", "73b", "73c", "73d", "73e", "73f"],
+      pageRangeLabel: "Book Pages 104–109 (Added Section)",
       roles: ["teacher", "curriculum", "instructional", "edtech", "ai_designer", "ai_integration"],
       frameworks: ["Data-Driven Instruction", "Formative Assessment", "ISTE Designer & Analyst"],
-      summaryEn: "Two educational web apps created by Hamada Dife for his classroom. Brainquake runs live quizzes that students join from their iPads and turns their answers into diagnostic reports by unit and skill. Ajyal Class Tracker records daily ratings of eight classroom skills and produces a weekly statistical analysis. This section is a showcase only: every name and score shown is demo data.",
-      summaryAr: "موقعان تعليميان ابتكرهما الأستاذ حمادة ضيف لفصوله. Brainquake للاختبارات المباشرة التي يدخلها الطلاب من الآيباد، ويحوّل إجاباتهم إلى تقارير تشخيصية حسب الوحدة والمهارة. وAjyal Class Tracker لتقييم ثماني مهارات صفية يومياً مع تحليل إحصائي أسبوعي. القسم للعرض فقط، وكل الأسماء والدرجات الظاهرة فيه تجريبية.",
+      summaryEn: "Three educational web apps created by Hamada Dife for his classroom. Brainquake runs live quizzes that students join from their iPads and turns their answers into diagnostic reports by unit and skill. Ajyal Class Tracker records daily ratings of eight classroom skills and produces a weekly statistical analysis. Ajyal English Test Reports follows results across two test periods and reveals learning gaps, strengths and weaknesses. This section is a showcase only: every name and score shown is fictional.",
+      summaryAr: "ثلاثة مواقع تعليمية ابتكرها الأستاذ حمادة ضيف لفصوله. Brainquake للاختبارات المباشرة التي يدخلها الطلاب من الآيباد، ويحوّل إجاباتهم إلى تقارير تشخيصية حسب الوحدة والمهارة. وAjyal Class Tracker لتقييم ثماني مهارات صفية يومياً مع تحليل إحصائي أسبوعي. وAjyal English Test Reports لمتابعة نتائج الاختبارات ومعرفة الفجوات التعليمية ونقاط القوة والضعف لكل فصل وطالب. القسم للعرض فقط، وكل الأسماء والدرجات الظاهرة فيه وهمية.",
       cards: [
         {
           title: "Brainquake — Live Classroom Challenges & Diagnostic Reports",
@@ -765,6 +765,14 @@ window.PORTFOLIO_DATA = {
           outcome: "A weekly report shows the overall percentage, change from the previous period, radar and bar charts, strengths and skills below 3 out of 5.",
           impact: "Turns everyday observations into a clear picture of progress.",
           evidence: "Book Page 107 (app screens with demo data)"
+        },
+        {
+          title: "Ajyal English Test Reports — Learning Gaps, Strengths & Weaknesses",
+          challenge: "See what lies behind a test mark: which skill is weak, for whom, and what to do next.",
+          action: "Created an interactive report site that analyses English test results by class and by student across two test periods.",
+          outcome: "Each class gets a learning gap matrix in priority order; each student gets a section profile, strengths, weaknesses and an individual plan.",
+          impact: "Helps the teacher choose the next step for the class, a small group or one student.",
+          evidence: "Book Pages 108–109 (app screens with demo data)"
         }
       ],
       privacyNotes: "Showcase only: no access links, QR codes or join codes. All student names, scores and ratings in the screenshots are fictional demo data."
@@ -774,14 +782,14 @@ window.PORTFOLIO_DATA = {
 
 // BOOK ORDER — maps flipbook positions (1..N) to page image keys (book_pages/book_page_<key>_hd.webp)
 (function () {
-  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, "58n", 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, "73a", "73b", "73c", "73d", 74];
+  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, "43a", "43b", "43c", 44, "44a", "44b", "44c", "44d", "44e", "44f", "44g", "44h", "44i", "44j", "44k", "44l", "44m", "45i", 45, 46, "47m", "49p", 50, 51, "51ha", "51hb", "51h01", "51h02", "51h03", "51h04", "51h05", "51h06", "51h07", "51h08", "51h09", "51h10", 52, 53, 54, 55, 56, 57, "58n", 59, 60, "60a", "60b", 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, "73a", "73b", "73c", "73d", "73e", "73f", 74];
   const keyStr = (k) => (typeof k === "number" ? String(k).padStart(2, "0") : String(k));
   window.PORTFOLIO_BOOK = {
     order,
     total: order.length,
     keyAt: (pos) => order[Math.max(1, Math.min(order.length, pos)) - 1],
     posOf: (key) => order.findIndex((k) => String(k) === String(key)) + 1,
-    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp?v=20261225`,
+    file: (key, size) => `book_pages/book_page_${keyStr(key)}_${size}.webp?v=20261226`,
     videos: {
       "43c": { src: "assets/media/teachers-day-honoring.mp4", poster: "assets/media/teachers-day-honoring-poster.jpg", rect: {"x": 0.30625, "y": 0.26525198938992045, "w": 0.3875, "h": 0.484526967285588} }
     }
